@@ -13,6 +13,7 @@ public class Payment {
     private LocalDateTime paidAt;
     private List<FeeVoucher> vouchers = new ArrayList<>();
     private StaffAccount receivedBy;
+    private Academy academy;
 
     public boolean checkAmount(int totalDue, Academy academy) {
         if (amount <= 0) {
@@ -24,6 +25,7 @@ public class Payment {
         if (amount < totalDue && !academy.isPartialPaymentAllowed()) {
             throw new BusinessRuleException("Partial payments are not allowed. The amount due is Rs " + totalDue + ".");
         }
+        this.academy = academy;
         return true;
     }
 
@@ -33,21 +35,11 @@ public class Payment {
         int remaining = amount;
         vouchers.clear();
         for (FeeVoucher voucher : oldestFirst) {
-            int fees = voucher.getTotalAmount() - voucher.getAmountPaid();
-            int part = Math.min(remaining, Math.max(0, fees));
+            int part = Math.min(remaining, voucher.getAmountDue(paidAt.toLocalDate(), academy));
             if (part > 0) {
                 voucher.applyPayment(part);
                 vouchers.add(voucher);
                 remaining = remaining - part;
-            }
-        }
-        for (FeeVoucher voucher : oldestFirst) {
-            if (remaining > 0 && voucher.getDueDate().isBefore(paidAt.toLocalDate())) {
-                voucher.applyPayment(remaining);
-                if (!vouchers.contains(voucher)) {
-                    vouchers.add(voucher);
-                }
-                remaining = 0;
             }
         }
     }

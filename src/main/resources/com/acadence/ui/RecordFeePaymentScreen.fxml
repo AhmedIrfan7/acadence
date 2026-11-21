@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.RecordFeePaymentScreen" spacing="10" style="-fx-padding: 14;">
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Button minWidth="-Infinity" text="Find student" styleClass="primary" onAction="#onFindStudent"/>
+        <Label fx:id="studentLabel" text="No student selected." styleClass="section-title"/>
+    </HBox>
+    <VBox styleClass="card">
+        <Label text="1. Unpaid and partly paid vouchers (oldest first). Ctrl+click to select several." styleClass="section-title"/>
+        <TableView fx:id="voucherTable" prefHeight="220"/>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button minWidth="-Infinity" text="Select vouchers" onAction="#onSelectVouchers"/>
+            <Label fx:id="dueLabel" styleClass="section-title"/>
+        </HBox>
+    </VBox>
+    <VBox styleClass="card">
+        <Label text="2. Payment" styleClass="section-title"/>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Amount (Rs)"/>
+            <TextField fx:id="amountField" prefWidth="110"/>
+            <Label text="Method"/>
+            <ComboBox fx:id="methodBox" prefWidth="150"/>
+            <Label text="Reference"/>
+            <TextField fx:id="referenceField" prefWidth="200" promptText="needed for bank and wallet"/>
+            <Button minWidth="-Infinity" text="Check payment" onAction="#onEnterPayment"/>
+        </HBox>
+        <Label fx:id="checkLabel" wrapText="true"/>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button minWidth="-Infinity" fx:id="confirmButton" text="Confirm payment" styleClass="primary" disable="true" onAction="#onConfirmPayment"/>
+            <Label fx:id="receiptLabel" wrapText="true" styleClass="ok-text"/>
+        </HBox>
+    </VBox>
+</VBox>

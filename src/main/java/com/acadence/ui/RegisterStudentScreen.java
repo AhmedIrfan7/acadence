@@ -8,8 +8,11 @@ import com.acadence.bl.model.Gender;
 import com.acadence.bl.model.Guardian;
 import com.acadence.bl.model.Student;
 import com.acadence.bl.security.UserSession;
+import java.io.IOException;
 import java.util.List;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
@@ -206,7 +209,15 @@ public class RegisterStudentScreen extends BaseScreen {
 
     public void onRecordPaymentNow() {
         run(() -> {
-            throw new BusinessRuleException("Record Fee Payment is not available yet.");
+            try {
+                FXMLLoader loader = new FXMLLoader(RegisterStudentScreen.class.getResource("RecordFeePaymentScreen.fxml"));
+                Parent root = loader.load();
+                RecordFeePaymentScreen paymentScreen = loader.getController();
+                paymentScreen.startFromRegistration(rollNo, controller.getVoucher().getVoucherNo());
+                MainScreen.getCurrent().show(root, paymentScreen);
+            } catch (IOException e) {
+                throw new IllegalStateException("Could not open Record Fee Payment: " + e.getMessage(), e);
+            }
         });
     }
 
