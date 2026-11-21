@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.FinalizeTestResultsScreen" spacing="10" style="-fx-padding: 14;">
+    <HBox spacing="12">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="1. Tests of your branch" styleClass="section-title"/>
+            <TableView fx:id="testTable" prefHeight="160"/>
+            <HBox spacing="8">
+                <Button minWidth="-Infinity" text="Refresh" onAction="#onFinalizeResults"/>
+                <Button minWidth="-Infinity" text="Select test" styleClass="primary" onAction="#onSelectTest"/>
+            </HBox>
+        </VBox>
+        <VBox styleClass="card" prefWidth="330" minWidth="330">
+            <Label text="Corrections" styleClass="section-title"/>
+            <HBox spacing="6" alignment="CENTER_LEFT">
+                <Label text="Batch"/>
+                <ComboBox fx:id="batchBox" prefWidth="200"/>
+            </HBox>
+            <TextField fx:id="commentField" promptText="comment or reason"/>
+            <HBox spacing="6">
+                <Button minWidth="-Infinity" text="Return marks" onAction="#onReturnMarks"/>
+                <Button minWidth="-Infinity" text="Remove batch" onAction="#onRemoveBatch"/>
+                <Button minWidth="-Infinity" text="Reopen test" styleClass="danger" onAction="#onReopenTest"/>
+            </HBox>
+        </VBox>
+    </HBox>
+    <HBox spacing="12">
+        <VBox styleClass="card" prefWidth="390" minWidth="390">
+            <Label text="2. Result summary" styleClass="section-title"/>
+            <TextArea fx:id="summaryArea" editable="false" wrapText="true" prefHeight="300" styleClass="result-box"/>
+            <Button minWidth="-Infinity" fx:id="confirmButton" text="Confirm finalization" styleClass="primary" disable="true" onAction="#onConfirmFinalization"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label fx:id="meritTitle" text="3. Merit list" styleClass="section-title"/>
+            <TableView fx:id="meritTable" prefHeight="330"/>
+        </VBox>
+    </HBox>
+</VBox>
