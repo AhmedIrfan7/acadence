@@ -11,8 +11,8 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.ManageStaffAccountsScreen" spacing="12" style="-fx-padding: 18;">
     <HBox spacing="10">
-        <Button text="Refresh list" onAction="#onManageStaffAccounts"/>
-        <Button text="Create account" styleClass="primary" onAction="#onCreateAccount"/>
+        <Button minWidth="-Infinity" text="Refresh list" onAction="#onManageStaffAccounts"/>
+        <Button minWidth="-Infinity" text="Create account" styleClass="primary" onAction="#onCreateAccount"/>
     </HBox>
     <TableView fx:id="accountTable" prefHeight="230"/>
     <HBox spacing="14">
@@ -27,13 +27,13 @@
                 <TextField fx:id="mobileField" promptText="0300-1234567" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
                 <Label text="Role" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
                 <ComboBox fx:id="roleBox" prefWidth="240" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
-                <Button text="Show branch choices" onAction="#onEnterStaffDetails" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Button minWidth="-Infinity" text="Show branch choices" onAction="#onEnterStaffDetails" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
                 <Label text="Branch scope" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
                 <VBox fx:id="branchChoices" spacing="4" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
-                <Button text="Generate username" onAction="#onSelectBranchScope" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                <Button minWidth="-Infinity" text="Generate username" onAction="#onSelectBranchScope" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
                 <Label text="Username" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
                 <Label fx:id="usernameLabel" styleClass="section-title" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
-                <Button fx:id="confirmButton" text="Confirm" styleClass="primary" disable="true" onAction="#onConfirmAccount"
+                <Button minWidth="-Infinity" fx:id="confirmButton" text="Confirm" styleClass="primary" disable="true" onAction="#onConfirmAccount"
                         GridPane.rowIndex="8" GridPane.columnIndex="1"/>
             </GridPane>
             <Label fx:id="createResult" wrapText="true" styleClass="ok-text"/>
@@ -48,9 +48,9 @@
                 <VBox fx:id="changeBranches" spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
             </GridPane>
             <HBox spacing="8">
-                <Button text="Change role or scope" onAction="#onChangeRoleOrScope"/>
-                <Button text="Reset password" onAction="#onResetPassword"/>
-                <Button text="Deactivate" styleClass="danger" onAction="#onDeactivateAccount"/>
+                <Button minWidth="-Infinity" text="Change role or scope" onAction="#onChangeRoleOrScope"/>
+                <Button minWidth="-Infinity" text="Reset password" onAction="#onResetPassword"/>
+                <Button minWidth="-Infinity" text="Deactivate" styleClass="danger" onAction="#onDeactivateAccount"/>
             </HBox>
             <Label fx:id="changeResult" wrapText="true" styleClass="ok-text"/>
         </VBox>

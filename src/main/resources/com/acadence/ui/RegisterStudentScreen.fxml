@@ -15,7 +15,7 @@
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="Branch"/>
         <ComboBox fx:id="branchBox" prefWidth="210"/>
-        <Button text="New registration" onAction="#onNewRegistration"/>
+        <Button minWidth="-Infinity" text="New registration" onAction="#onNewRegistration"/>
     </HBox>
     <HBox spacing="12">
         <VBox styleClass="card" prefWidth="430" minWidth="430">
@@ -41,7 +41,7 @@
                 <ComboBox fx:id="targetTestBox" prefWidth="230" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
                 <Label text="B-Form / CNIC (optional)" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
                 <TextField fx:id="bFormField" promptText="13 digits" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
-                <Button text="Enter student details" onAction="#onEnterStudentDetails" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+                <Button minWidth="-Infinity" text="Enter student details" onAction="#onEnterStudentDetails" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
             </GridPane>
         </VBox>
         <VBox styleClass="card" HBox.hgrow="ALWAYS">
@@ -58,16 +58,16 @@
                 <Label text="Phone" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
                 <TextField fx:id="guardianPhoneField" promptText="0300-1234567" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
                 <HBox spacing="8" GridPane.rowIndex="3" GridPane.columnIndex="1">
-                    <Button text="Enter guardian" onAction="#onEnterGuardian"/>
-                    <Button fx:id="linkButton" text="Link guardian" disable="true" onAction="#onLinkGuardian"/>
+                    <Button minWidth="-Infinity" text="Enter guardian" onAction="#onEnterGuardian"/>
+                    <Button minWidth="-Infinity" fx:id="linkButton" text="Link guardian" disable="true" onAction="#onLinkGuardian"/>
                 </HBox>
             </GridPane>
             <Label fx:id="guardianLabel" wrapText="true"/>
             <Label text="Possible duplicates" styleClass="hint"/>
             <TableView fx:id="duplicateTable" prefHeight="100"/>
             <HBox spacing="8">
-                <Button fx:id="useExistingButton" text="Use existing record" disable="true" onAction="#onUseExistingStudent"/>
-                <Button fx:id="notDuplicateButton" text="Not a duplicate" disable="true" onAction="#onConfirmNotDuplicate"/>
+                <Button minWidth="-Infinity" fx:id="useExistingButton" text="Use existing record" disable="true" onAction="#onUseExistingStudent"/>
+                <Button minWidth="-Infinity" fx:id="notDuplicateButton" text="Not a duplicate" disable="true" onAction="#onConfirmNotDuplicate"/>
             </HBox>
         </VBox>
     </HBox>
@@ -76,18 +76,18 @@
         <HBox spacing="12">
             <TableView fx:id="batchTable" prefHeight="110" HBox.hgrow="ALWAYS"/>
             <VBox spacing="6" prefWidth="330">
-                <Button text="Select batch" onAction="#onSelectBatch"/>
+                <Button minWidth="-Infinity" text="Select batch" onAction="#onSelectBatch"/>
                 <Label fx:id="feeLabel" wrapText="true"/>
                 <HBox spacing="6" alignment="CENTER_LEFT">
                     <Label text="Discount %"/>
                     <TextField fx:id="discountField" prefWidth="60" text="0"/>
-                    <Button text="Apply discount" onAction="#onApplyDiscount"/>
+                    <Button minWidth="-Infinity" text="Apply discount" onAction="#onApplyDiscount"/>
                 </HBox>
             </VBox>
         </HBox>
         <HBox spacing="8" alignment="CENTER_LEFT">
-            <Button fx:id="confirmButton" text="Confirm registration" styleClass="primary" disable="true" onAction="#onConfirmRegistration"/>
-            <Button fx:id="payNowButton" text="Record payment now" disable="true" onAction="#onRecordPaymentNow"/>
+            <Button minWidth="-Infinity" fx:id="confirmButton" text="Confirm registration" styleClass="primary" disable="true" onAction="#onConfirmRegistration"/>
+            <Button minWidth="-Infinity" fx:id="payNowButton" text="Record payment now" disable="true" onAction="#onRecordPaymentNow"/>
             <Label fx:id="resultLabel" wrapText="true" styleClass="ok-text"/>
         </HBox>
     </VBox>

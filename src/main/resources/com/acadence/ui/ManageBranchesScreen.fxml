@@ -13,10 +13,10 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.ManageBranchesScreen" spacing="12" style="-fx-padding: 18;">
     <HBox spacing="10">
-        <Button text="Refresh list" onAction="#onManageBranches"/>
-        <Button text="Add branch" styleClass="primary" onAction="#onAddBranch"/>
-        <Button text="Edit selected" onAction="#onEditBranch"/>
-        <Button text="Close selected" styleClass="danger" onAction="#onCloseBranch"/>
+        <Button minWidth="-Infinity" text="Refresh list" onAction="#onManageBranches"/>
+        <Button minWidth="-Infinity" text="Add branch" styleClass="primary" onAction="#onAddBranch"/>
+        <Button minWidth="-Infinity" text="Edit selected" onAction="#onEditBranch"/>
+        <Button minWidth="-Infinity" text="Close selected" styleClass="danger" onAction="#onCloseBranch"/>
     </HBox>
     <TableView fx:id="branchTable" prefHeight="200"/>
     <HBox spacing="14">
@@ -36,8 +36,8 @@
                 <Label text="Opening date" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
                 <DatePicker fx:id="openingDatePicker" prefWidth="260" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
                 <HBox spacing="10" GridPane.rowIndex="6" GridPane.columnIndex="1">
-                    <Button text="Check details" onAction="#onEnterBranchDetails"/>
-                    <Button fx:id="confirmButton" text="Confirm" styleClass="primary" onAction="#onConfirmBranch" disable="true"/>
+                    <Button minWidth="-Infinity" text="Check details" onAction="#onEnterBranchDetails"/>
+                    <Button minWidth="-Infinity" fx:id="confirmButton" text="Confirm" styleClass="primary" onAction="#onConfirmBranch" disable="true"/>
                 </HBox>
             </GridPane>
             <Label fx:id="resultLabel" wrapText="true"/>
@@ -55,7 +55,7 @@
                 <TextField fx:id="editHoursField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
                 <Label text="Absence alert (in a row)" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
                 <TextField fx:id="absenceLimitField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
-                <Button text="Save settings" onAction="#onUpdateAcademySettings" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                <Button minWidth="-Infinity" text="Save settings" onAction="#onUpdateAcademySettings" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
             </GridPane>
         </VBox>
     </HBox>

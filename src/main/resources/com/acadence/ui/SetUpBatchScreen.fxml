@@ -15,10 +15,10 @@
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="Branch"/>
         <ComboBox fx:id="branchBox" prefWidth="210"/>
-        <Button text="Start new batch" styleClass="primary" onAction="#onSetUpBatch"/>
+        <Button minWidth="-Infinity" text="Start new batch" styleClass="primary" onAction="#onSetUpBatch"/>
         <Label text="   or edit"/>
         <ComboBox fx:id="existingBox" prefWidth="280" promptText="existing batch"/>
-        <Button text="Edit batch" onAction="#onEditBatch"/>
+        <Button minWidth="-Infinity" text="Edit batch" onAction="#onEditBatch"/>
     </HBox>
     <HBox spacing="12">
         <VBox spacing="10" prefWidth="360" minWidth="360" maxWidth="360">
@@ -33,7 +33,7 @@
                     <ComboBox fx:id="courseBox" prefWidth="200" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
                     <Label text="Batch type" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
                     <ComboBox fx:id="typeBox" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-                    <Button text="Select course" onAction="#onSelectCourse" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Button minWidth="-Infinity" text="Select course" onAction="#onSelectCourse" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
                 </GridPane>
                 <Label fx:id="codeLabel" styleClass="section-title"/>
                 <Label fx:id="subjectsLabel" wrapText="true" styleClass="hint"/>
@@ -57,7 +57,7 @@
                     <TextField fx:id="admissionFeeField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
                     <Label text="Monthly fee (Rs)" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
                     <TextField fx:id="monthlyFeeField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
-                    <Button text="Enter details" onAction="#onEnterBatchDetails" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                    <Button minWidth="-Infinity" text="Enter details" onAction="#onEnterBatchDetails" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
                 </GridPane>
             </VBox>
         </VBox>
@@ -75,14 +75,14 @@
             <HBox spacing="6" alignment="CENTER_LEFT">
                 <ComboBox fx:id="subjectBox" prefWidth="170" promptText="Subject"/>
                 <ComboBox fx:id="teacherBox" prefWidth="200" promptText="Teacher"/>
-                <Button text="Add slot" styleClass="primary" onAction="#onAddTimetableSlot"/>
-                <Button text="Remove selected slot" onAction="#onRemoveSlot"/>
+                <Button minWidth="-Infinity" text="Add slot" styleClass="primary" onAction="#onAddTimetableSlot"/>
+                <Button minWidth="-Infinity" text="Remove selected slot" onAction="#onRemoveSlot"/>
             </HBox>
             <TableView fx:id="slotTable" prefHeight="260"/>
             <HBox spacing="8">
-                <Button text="End timetable" onAction="#onEndTimetable"/>
-                <Button fx:id="confirmButton" text="Confirm batch" styleClass="primary" disable="true" onAction="#onConfirmBatch"/>
-                <Button text="Save as draft" onAction="#onSaveAsDraft"/>
+                <Button minWidth="-Infinity" text="End timetable" onAction="#onEndTimetable"/>
+                <Button minWidth="-Infinity" fx:id="confirmButton" text="Confirm batch" styleClass="primary" disable="true" onAction="#onConfirmBatch"/>
+                <Button minWidth="-Infinity" text="Save as draft" onAction="#onSaveAsDraft"/>
             </HBox>
             <Label fx:id="summaryLabel" wrapText="true"/>
         </VBox>

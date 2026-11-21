@@ -11,12 +11,12 @@
     <Label text="Find a student by roll number, name, father's name or guardian phone" styleClass="section-title"/>
     <HBox spacing="8">
         <TextField fx:id="searchField" prefWidth="360" promptText="e.g. ISB-26-00421, Ayesha, 0300-1234567" onAction="#onSearchStudent"/>
-        <Button text="Search" styleClass="primary" onAction="#onSearchStudent"/>
+        <Button minWidth="-Infinity" text="Search" styleClass="primary" onAction="#onSearchStudent"/>
     </HBox>
     <Label fx:id="messageLabel" styleClass="hint"/>
     <TableView fx:id="resultTable" VBox.vgrow="ALWAYS"/>
     <HBox spacing="8">
-        <Button text="Select" styleClass="primary" onAction="#onSelectStudent"/>
-        <Button text="Cancel" onAction="#onCancel"/>
+        <Button minWidth="-Infinity" text="Select" styleClass="primary" onAction="#onSelectStudent"/>
+        <Button minWidth="-Infinity" text="Cancel" onAction="#onCancel"/>
     </HBox>
 </VBox>

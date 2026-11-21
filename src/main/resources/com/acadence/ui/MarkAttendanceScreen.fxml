@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.MarkAttendanceScreen" spacing="10" style="-fx-padding: 14;">
+    <HBox spacing="12">
+        <VBox styleClass="card" prefWidth="430" minWidth="430">
+            <Label text="1. Class sessions" styleClass="section-title"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <DatePicker fx:id="datePicker" prefWidth="150"/>
+                <Button minWidth="-Infinity" text="Show sessions" onAction="#onMarkAttendance"/>
+            </HBox>
+            <TableView fx:id="sessionTable" prefHeight="380"/>
+            <HBox spacing="8">
+                <Button minWidth="-Infinity" text="Open roster" styleClass="primary" onAction="#onSelectSession"/>
+                <Button minWidth="-Infinity" text="Cancel session" styleClass="danger" onAction="#onCancelSession"/>
+            </HBox>
+            <Label text="Earlier days can be marked within the edit window (default 48 hours)." styleClass="hint" wrapText="true"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label fx:id="rosterTitle" text="2. Roster" styleClass="section-title"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Mark selected students:"/>
+                <Button minWidth="-Infinity" text="Present" onAction="#onSetPresent"/>
+                <Button minWidth="-Infinity" text="Absent" onAction="#onSetAbsent"/>
+                <Button minWidth="-Infinity" text="Late" onAction="#onSetLate"/>
+                <Button minWidth="-Infinity" text="Leave" onAction="#onSetLeave"/>
+            </HBox>
+            <Label text="Keys: P = Present, A = Absent, L = Late, V = Leave. Ctrl+click selects several students." styleClass="hint"/>
+            <TableView fx:id="rosterTable" prefHeight="380"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button minWidth="-Infinity" text="Submit attendance" styleClass="primary" onAction="#onSubmitAttendance"/>
+                <Label fx:id="summaryLabel" wrapText="true" styleClass="ok-text"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

@@ -15,8 +15,8 @@
         <TextField fx:id="usernameField" promptText="e.g. fdo.isb"/>
         <Label text="Password"/>
         <PasswordField fx:id="passwordField" onAction="#onLogIn"/>
-        <Button fx:id="logInButton" text="Log in" styleClass="primary" maxWidth="Infinity" onAction="#onLogIn"/>
+        <Button minWidth="-Infinity" fx:id="logInButton" text="Log in" styleClass="primary" maxWidth="Infinity" onAction="#onLogIn"/>
         <Label fx:id="statusLabel" styleClass="error-text" wrapText="true"/>
-        <Button fx:id="retryButton" text="Retry connection" onAction="#onStartAcadence" visible="false" managed="false"/>
+        <Button minWidth="-Infinity" fx:id="retryButton" text="Retry connection" onAction="#onStartAcadence" visible="false" managed="false"/>
     </VBox>
 </StackPane>

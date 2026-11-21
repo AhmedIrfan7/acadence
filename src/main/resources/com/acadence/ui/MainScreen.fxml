@@ -23,8 +23,8 @@
             <Pane HBox.hgrow="ALWAYS"/>
             <Label text="Open notifications"/>
             <Label fx:id="notificationLabel" styleClass="badge" text="0"/>
-            <Button text="Home" onAction="#onHome"/>
-            <Button text="Log out" onAction="#onLogOut"/>
+            <Button minWidth="-Infinity" text="Home" onAction="#onHome"/>
+            <Button minWidth="-Infinity" text="Log out" onAction="#onLogOut"/>
         </HBox>
     </top>
     <center>
