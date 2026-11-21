@@ -30,6 +30,7 @@ public class MarkAttendanceScreen extends BaseScreen {
     private Label summaryLabel;
 
     private MarkAttendanceController controller = new MarkAttendanceController();
+    private AttendanceStatus chosenStatus = AttendanceStatus.Absent;
     private Map<String, String> percents = new HashMap<>();
 
     @FXML
@@ -89,33 +90,37 @@ public class MarkAttendanceScreen extends BaseScreen {
         });
     }
 
-    public void onSetStatus(AttendanceStatus status) {
+    public void onSetStatus() {
         List<AttendanceRecord> selected = new ArrayList<>(rosterTable.getSelectionModel().getSelectedItems());
         run(() -> {
             if (selected.isEmpty()) {
                 throw new BusinessRuleException("Select one or more students in the roster.");
             }
             for (AttendanceRecord record : selected) {
-                controller.setStatus(record.getStudent().getRollNo(), status);
+                controller.setStatus(record.getStudent().getRollNo(), chosenStatus);
             }
             rosterTable.refresh();
         });
     }
 
     public void onSetPresent() {
-        onSetStatus(AttendanceStatus.Present);
+        chosenStatus = AttendanceStatus.Present;
+        onSetStatus();
     }
 
     public void onSetAbsent() {
-        onSetStatus(AttendanceStatus.Absent);
+        chosenStatus = AttendanceStatus.Absent;
+        onSetStatus();
     }
 
     public void onSetLate() {
-        onSetStatus(AttendanceStatus.Late);
+        chosenStatus = AttendanceStatus.Late;
+        onSetStatus();
     }
 
     public void onSetLeave() {
-        onSetStatus(AttendanceStatus.Leave);
+        chosenStatus = AttendanceStatus.Leave;
+        onSetStatus();
     }
 
     public void onSubmitAttendance() {

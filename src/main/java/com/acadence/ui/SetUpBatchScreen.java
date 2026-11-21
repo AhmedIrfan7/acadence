@@ -11,7 +11,6 @@ import com.acadence.bl.model.Subject;
 import com.acadence.bl.model.TimetableSlot;
 import com.acadence.bl.security.UserSession;
 import java.time.DayOfWeek;
-import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
