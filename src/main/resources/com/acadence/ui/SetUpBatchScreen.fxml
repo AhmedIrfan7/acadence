@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.SetUpBatchScreen" spacing="10" style="-fx-padding: 14;">
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Branch"/>
+        <ComboBox fx:id="branchBox" prefWidth="210"/>
+        <Button text="Start new batch" styleClass="primary" onAction="#onSetUpBatch"/>
+        <Label text="   or edit"/>
+        <ComboBox fx:id="existingBox" prefWidth="280" promptText="existing batch"/>
+        <Button text="Edit batch" onAction="#onEditBatch"/>
+    </HBox>
+    <HBox spacing="12">
+        <VBox spacing="10" prefWidth="360" minWidth="360" maxWidth="360">
+            <VBox styleClass="card">
+                <Label text="1. Course and batch type" styleClass="section-title"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="115"/>
+                        <ColumnConstraints/>
+                    </columnConstraints>
+                    <Label text="Course" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="courseBox" prefWidth="200" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Batch type" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="typeBox" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Button text="Select course" onAction="#onSelectCourse" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+                <Label fx:id="codeLabel" styleClass="section-title"/>
+                <Label fx:id="subjectsLabel" wrapText="true" styleClass="hint"/>
+            </VBox>
+            <VBox styleClass="card">
+                <Label text="2. Batch details and fee plan" styleClass="section-title"/>
+                <GridPane hgap="10" vgap="7">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="115"/>
+                        <ColumnConstraints/>
+                    </columnConstraints>
+                    <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="nameField" prefWidth="200" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Start date" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="startDatePicker" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="End date" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="endDatePicker" prefWidth="200" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Capacity" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="capacityField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label text="Admission fee (Rs)" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="admissionFeeField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    <Label text="Monthly fee (Rs)" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <TextField fx:id="monthlyFeeField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    <Button text="Enter details" onAction="#onEnterBatchDetails" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="3. Weekly timetable" styleClass="section-title"/>
+            <HBox spacing="6" alignment="CENTER_LEFT">
+                <ComboBox fx:id="dayBox" prefWidth="140" promptText="Day"/>
+                <Label text="from"/>
+                <TextField fx:id="startTimeField" prefWidth="70" promptText="16:00"/>
+                <Label text="to"/>
+                <TextField fx:id="endTimeField" prefWidth="70" promptText="17:30"/>
+                <Label text="room"/>
+                <TextField fx:id="roomField" prefWidth="90" promptText="Room 1"/>
+            </HBox>
+            <HBox spacing="6" alignment="CENTER_LEFT">
+                <ComboBox fx:id="subjectBox" prefWidth="170" promptText="Subject"/>
+                <ComboBox fx:id="teacherBox" prefWidth="200" promptText="Teacher"/>
+                <Button text="Add slot" styleClass="primary" onAction="#onAddTimetableSlot"/>
+                <Button text="Remove selected slot" onAction="#onRemoveSlot"/>
+            </HBox>
+            <TableView fx:id="slotTable" prefHeight="260"/>
+            <HBox spacing="8">
+                <Button text="End timetable" onAction="#onEndTimetable"/>
+                <Button fx:id="confirmButton" text="Confirm batch" styleClass="primary" disable="true" onAction="#onConfirmBatch"/>
+                <Button text="Save as draft" onAction="#onSaveAsDraft"/>
+            </HBox>
+            <Label fx:id="summaryLabel" wrapText="true"/>
+        </VBox>
+    </HBox>
+</VBox>
