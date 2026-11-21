@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.ScheduleTestScreen" spacing="10" style="-fx-padding: 14;">
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button minWidth="-Infinity" text="New test" styleClass="primary" onAction="#onScheduleTest"/>
+        <Label text="   or change"/>
+        <ComboBox fx:id="testBox" prefWidth="330" promptText="scheduled test"/>
+        <Button minWidth="-Infinity" text="Edit test" onAction="#onEditTest"/>
+        <Button minWidth="-Infinity" text="Cancel test" styleClass="danger" onAction="#onCancelTest"/>
+    </HBox>
+    <HBox spacing="12">
+        <VBox spacing="10" prefWidth="420" minWidth="420">
+            <VBox styleClass="card">
+                <Label text="1. Batches and test type" styleClass="section-title"/>
+                <VBox fx:id="batchChoices" spacing="4"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="typeBox" prefWidth="160" promptText="Test type"/>
+                    <Button minWidth="-Infinity" text="Select batches" onAction="#onSelectBatches"/>
+                </HBox>
+            </VBox>
+            <VBox styleClass="card">
+                <Label text="2. Test details" styleClass="section-title"/>
+                <GridPane hgap="10" vgap="6">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120"/>
+                        <ColumnConstraints/>
+                    </columnConstraints>
+                    <Label text="Title" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="titleField" prefWidth="240" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Date" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="datePicker" prefWidth="240" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Start time" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="timeField" promptText="10:00" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Duration (minutes)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="durationField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label text="Syllabus" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextArea fx:id="syllabusArea" prefRowCount="3" prefWidth="240" wrapText="true" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    <Button minWidth="-Infinity" text="Enter test details" onAction="#onEnterTestDetails" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+        </VBox>
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <VBox styleClass="card">
+                <Label text="3. Subjects and number of MCQs" styleClass="section-title"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="subjectBox" prefWidth="180" promptText="Subject"/>
+                    <TextField fx:id="mcqField" prefWidth="70" promptText="MCQs"/>
+                    <Button minWidth="-Infinity" text="Add subject" onAction="#onAddSubject"/>
+                    <Button minWidth="-Infinity" text="Remove selected" onAction="#onRemoveSubject"/>
+                </HBox>
+                <TableView fx:id="subjectTable" prefHeight="170"/>
+            </VBox>
+            <VBox styleClass="card">
+                <Label text="4. Marking scheme" styleClass="section-title"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Label text="Marks per correct"/>
+                    <TextField fx:id="marksPerCorrectField" prefWidth="60" text="1"/>
+                    <Label text="Deduction per wrong"/>
+                    <TextField fx:id="deductionField" prefWidth="60" text="0"/>
+                    <Button minWidth="-Infinity" text="Set marking scheme" onAction="#onSetMarkingScheme"/>
+                </HBox>
+                <Label fx:id="summaryLabel" wrapText="true"/>
+                <Button minWidth="-Infinity" fx:id="confirmButton" text="Confirm test" styleClass="primary" disable="true" onAction="#onConfirmTest"/>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

@@ -139,27 +139,38 @@ public class OracleTestDAO extends BaseDAO implements TestDAO {
                 }
             }
             reopened = oldStatus.equals("Finalized") && test.getStatus() != TestStatus.Finalized;
-            String sql = "UPDATE TEST SET TITLE = ?, TEST_DATE = ?, START_TIME = ?, DURATION_MINUTES = ?, SYLLABUS = ?, "
-                    + "MARKS_PER_CORRECT = ?, DEDUCTION_PER_WRONG = ?, STATUS = ?, TYPE = ? WHERE TEST_ID = ?";
-            try (PreparedStatement statement = connection.prepareStatement(sql)) {
-                statement.setString(1, test.getTitle());
-                statement.setDate(2, toSqlDate(test.getTestDate()));
-                statement.setString(3, test.getStartTime().toString());
-                statement.setInt(4, test.getDurationMinutes());
-                statement.setString(5, test.getSyllabus());
-                statement.setDouble(6, test.getMarksPerCorrect());
-                statement.setDouble(7, test.getDeductionPerWrong());
-                statement.setString(8, test.getStatus().name());
-                statement.setString(9, test.getType().name());
-                statement.setInt(10, test.getTestId());
-                statement.executeUpdate();
-            }
             boolean marksStarted = false;
             try (PreparedStatement statement = connection.prepareStatement("SELECT COUNT(*) FROM MARKS_SHEET WHERE TEST_ID = ?")) {
                 statement.setInt(1, test.getTestId());
                 try (ResultSet rs = statement.executeQuery()) {
                     rs.next();
                     marksStarted = rs.getInt(1) > 0;
+                }
+            }
+            if (marksStarted) {
+                String sql = "UPDATE TEST SET TITLE = ?, SYLLABUS = ?, STATUS = ? WHERE TEST_ID = ?";
+                try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                    statement.setString(1, test.getTitle());
+                    statement.setString(2, test.getSyllabus());
+                    statement.setString(3, test.getStatus().name());
+                    statement.setInt(4, test.getTestId());
+                    statement.executeUpdate();
+                }
+            } else {
+                String sql = "UPDATE TEST SET TITLE = ?, TEST_DATE = ?, START_TIME = ?, DURATION_MINUTES = ?, SYLLABUS = ?, "
+                        + "MARKS_PER_CORRECT = ?, DEDUCTION_PER_WRONG = ?, STATUS = ?, TYPE = ? WHERE TEST_ID = ?";
+                try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                    statement.setString(1, test.getTitle());
+                    statement.setDate(2, toSqlDate(test.getTestDate()));
+                    statement.setString(3, test.getStartTime().toString());
+                    statement.setInt(4, test.getDurationMinutes());
+                    statement.setString(5, test.getSyllabus());
+                    statement.setDouble(6, test.getMarksPerCorrect());
+                    statement.setDouble(7, test.getDeductionPerWrong());
+                    statement.setString(8, test.getStatus().name());
+                    statement.setString(9, test.getType().name());
+                    statement.setInt(10, test.getTestId());
+                    statement.executeUpdate();
                 }
             }
             if (!marksStarted) {

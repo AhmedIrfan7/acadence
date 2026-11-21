@@ -10,6 +10,7 @@ import com.acadence.bl.model.NotificationType;
 import com.acadence.bl.model.StaffAccount;
 import com.acadence.bl.model.Student;
 import com.acadence.bl.model.Test;
+import com.acadence.bl.model.TestStatus;
 import com.acadence.bl.model.VoucherStatus;
 import com.acadence.db.BaseDAO;
 import com.acadence.db.dao.NotificationDAO;
@@ -65,7 +66,11 @@ public class OracleNotificationDAO extends BaseDAO implements NotificationDAO {
         for (Batch batch : test.getBatches()) {
             codes.add(batch.getBatchCode());
         }
-        notifyBatchTeachers(codes, "Upcoming test: " + test.getTitle() + " on " + test.getTestDate().format(DATE)
+        String heading = "Upcoming test: ";
+        if (test.getStatus() == TestStatus.Cancelled) {
+            heading = "Test cancelled: ";
+        }
+        notifyBatchTeachers(codes, heading + test.getTitle() + " on " + test.getTestDate().format(DATE)
                 + " at " + test.getStartTime() + " (" + String.join(", ", codes) + ").");
     }
 
