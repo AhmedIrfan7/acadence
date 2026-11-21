@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.RegisterStudentScreen" spacing="10" style="-fx-padding: 14;">
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Branch"/>
+        <ComboBox fx:id="branchBox" prefWidth="210"/>
+        <Button text="New registration" onAction="#onNewRegistration"/>
+    </HBox>
+    <HBox spacing="12">
+        <VBox styleClass="card" prefWidth="430" minWidth="430">
+            <Label text="1. Student details" styleClass="section-title"/>
+            <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="140"/>
+                    <ColumnConstraints/>
+                </columnConstraints>
+                <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="nameField" prefWidth="230" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Father's name" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="fatherNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Date of birth" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dobPicker" prefWidth="230" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Gender" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="genderBox" prefWidth="230" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Address" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="addressField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Previous qualification" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="qualificationField" promptText="FSc Pre-Medical" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                <Label text="Target test" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="targetTestBox" prefWidth="230" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                <Label text="B-Form / CNIC (optional)" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                <TextField fx:id="bFormField" promptText="13 digits" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                <Button text="Enter student details" onAction="#onEnterStudentDetails" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="2. Primary guardian" styleClass="section-title"/>
+            <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="100"/>
+                    <ColumnConstraints/>
+                </columnConstraints>
+                <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="guardianNameField" prefWidth="220" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Relationship" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="relationshipBox" prefWidth="220" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Phone" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="guardianPhoneField" promptText="0300-1234567" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <HBox spacing="8" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                    <Button text="Enter guardian" onAction="#onEnterGuardian"/>
+                    <Button fx:id="linkButton" text="Link guardian" disable="true" onAction="#onLinkGuardian"/>
+                </HBox>
+            </GridPane>
+            <Label fx:id="guardianLabel" wrapText="true"/>
+            <Label text="Possible duplicates" styleClass="hint"/>
+            <TableView fx:id="duplicateTable" prefHeight="100"/>
+            <HBox spacing="8">
+                <Button fx:id="useExistingButton" text="Use existing record" disable="true" onAction="#onUseExistingStudent"/>
+                <Button fx:id="notDuplicateButton" text="Not a duplicate" disable="true" onAction="#onConfirmNotDuplicate"/>
+            </HBox>
+        </VBox>
+    </HBox>
+    <VBox styleClass="card">
+        <Label text="3. Batch, discount and confirmation" styleClass="section-title"/>
+        <HBox spacing="12">
+            <TableView fx:id="batchTable" prefHeight="110" HBox.hgrow="ALWAYS"/>
+            <VBox spacing="6" prefWidth="330">
+                <Button text="Select batch" onAction="#onSelectBatch"/>
+                <Label fx:id="feeLabel" wrapText="true"/>
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <Label text="Discount %"/>
+                    <TextField fx:id="discountField" prefWidth="60" text="0"/>
+                    <Button text="Apply discount" onAction="#onApplyDiscount"/>
+                </HBox>
+            </VBox>
+        </HBox>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button fx:id="confirmButton" text="Confirm registration" styleClass="primary" disable="true" onAction="#onConfirmRegistration"/>
+            <Button fx:id="payNowButton" text="Record payment now" disable="true" onAction="#onRecordPaymentNow"/>
+            <Label fx:id="resultLabel" wrapText="true" styleClass="ok-text"/>
+        </HBox>
+    </VBox>
+</VBox>
