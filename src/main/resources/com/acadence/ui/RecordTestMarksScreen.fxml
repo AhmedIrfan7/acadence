@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.RecordTestMarksScreen" spacing="10" style="-fx-padding: 14;">
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Test"/>
+        <ComboBox fx:id="testBox" prefWidth="330"/>
+        <Label text="Batch"/>
+        <ComboBox fx:id="batchBox" prefWidth="160"/>
+        <Button minWidth="-Infinity" text="Open marks sheet" styleClass="primary" onAction="#onSelectTestBatch"/>
+        <Button minWidth="-Infinity" text="Refresh tests" onAction="#onRecordMarks"/>
+    </HBox>
+    <Label fx:id="sheetLabel" styleClass="section-title"/>
+    <HBox spacing="12">
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <TableView fx:id="resultTable" prefHeight="330"/>
+            <VBox styleClass="card">
+                <Label fx:id="rowLabel" text="Select a student row, type the counts and press Enter." styleClass="hint"/>
+                <FlowPane fx:id="countPane" hgap="8" vgap="6"/>
+                <HBox spacing="8">
+                    <Button minWidth="-Infinity" text="Enter counts" styleClass="primary" onAction="#onEnterCounts"/>
+                    <Button minWidth="-Infinity" text="Mark absent" onAction="#onMarkAbsent"/>
+                </HBox>
+            </VBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button minWidth="-Infinity" text="Save sheet" onAction="#onSaveSheet"/>
+                <Button minWidth="-Infinity" text="Submit marks" styleClass="primary" onAction="#onSubmitMarks"/>
+                <Label fx:id="statusLabel" wrapText="true" styleClass="ok-text"/>
+            </HBox>
+        </VBox>
+        <VBox styleClass="card" prefWidth="330" minWidth="330">
+            <Label text="Import from CSV" styleClass="section-title"/>
+            <Label text="Columns: roll number, then correct and wrong for each subject in order, or ABSENT." styleClass="hint" wrapText="true"/>
+            <HBox spacing="6">
+                <TextField fx:id="fileField" prefWidth="200" promptText="path to .csv file"/>
+                <Button minWidth="-Infinity" text="Browse" onAction="#onBrowse"/>
+            </HBox>
+            <Button minWidth="-Infinity" text="Import file" onAction="#onImportMarks"/>
+            <ListView fx:id="importList" prefHeight="230"/>
+            <Button minWidth="-Infinity" text="Accept valid rows" onAction="#onAcceptImportedRows"/>
+        </VBox>
+    </HBox>
+</VBox>
