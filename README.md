@@ -17,6 +17,10 @@ docker run -d --name acadence-db -p 1521:1521 --memory=3g -v "$PWD/sql:/sql" -e 
 
 After the first run, start it with `docker start acadence-db`.
 
+Create or reset all tables and demo data: `./reset-db.sh`
+
+Demo accounts (password `Acadence2026`): admin, bm.isb, bm.rwp, ali.raza, sana.khan, fdo.isb, fdo.rwp
+
 Copy `db.properties.example` to `src/main/resources/db.properties`.
 
 ## Run
