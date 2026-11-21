@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.ManageStaffAccountsScreen" spacing="12" style="-fx-padding: 18;">
+    <HBox spacing="10">
+        <Button text="Refresh list" onAction="#onManageStaffAccounts"/>
+        <Button text="Create account" styleClass="primary" onAction="#onCreateAccount"/>
+    </HBox>
+    <TableView fx:id="accountTable" prefHeight="230"/>
+    <HBox spacing="14">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="New staff account" styleClass="section-title"/>
+            <GridPane fx:id="createForm" hgap="10" vgap="8" disable="true">
+                <Label text="Full name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="fullNameField" prefWidth="240" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="CNIC" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="cnicField" promptText="37405-1234567-1" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Mobile" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="mobileField" promptText="0300-1234567" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Role" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="roleBox" prefWidth="240" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Button text="Show branch choices" onAction="#onEnterStaffDetails" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Branch scope" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <VBox fx:id="branchChoices" spacing="4" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                <Button text="Generate username" onAction="#onSelectBranchScope" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                <Label text="Username" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                <Label fx:id="usernameLabel" styleClass="section-title" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                <Button fx:id="confirmButton" text="Confirm" styleClass="primary" disable="true" onAction="#onConfirmAccount"
+                        GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+            </GridPane>
+            <Label fx:id="createResult" wrapText="true" styleClass="ok-text"/>
+        </VBox>
+        <VBox styleClass="card" prefWidth="420">
+            <Label text="Selected account" styleClass="section-title"/>
+            <Label fx:id="selectedLabel" text="Select an account in the list." styleClass="hint"/>
+            <GridPane fx:id="changeForm" hgap="10" vgap="8" disable="true">
+                <Label text="Role" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="changeRoleBox" prefWidth="220" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Branch scope" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <VBox fx:id="changeBranches" spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+            <HBox spacing="8">
+                <Button text="Change role or scope" onAction="#onChangeRoleOrScope"/>
+                <Button text="Reset password" onAction="#onResetPassword"/>
+                <Button text="Deactivate" styleClass="danger" onAction="#onDeactivateAccount"/>
+            </HBox>
+            <Label fx:id="changeResult" wrapText="true" styleClass="ok-text"/>
+        </VBox>
+    </HBox>
+</VBox>
