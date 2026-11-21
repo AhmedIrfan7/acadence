@@ -1,0 +1,9 @@
+target/
+output/
+handoff/
+PLAN.md
+*.zip
+src/main/resources/db.properties
+.idea/
+*.iml
+.vscode/
