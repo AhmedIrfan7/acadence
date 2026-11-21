@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="root" xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.MainScreen" prefWidth="1280" prefHeight="800">
+    <left>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: #1f3a5f; -fx-background-color: #1f3a5f;">
+            <VBox fx:id="menuBox" styleClass="sidebar" prefWidth="232">
+                <Label text="Acadence" styleClass="brand"/>
+                <Label fx:id="userLabel" wrapText="true"/>
+            </VBox>
+        </ScrollPane>
+    </left>
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT">
+            <Label fx:id="titleLabel" styleClass="screen-title" text="Home"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="Open notifications"/>
+            <Label fx:id="notificationLabel" styleClass="badge" text="0"/>
+            <Button text="Home" onAction="#onHome"/>
+            <Button text="Log out" onAction="#onLogOut"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox fx:id="homePane" spacing="12" style="-fx-padding: 24;">
+            <Label fx:id="welcomeLabel" styleClass="screen-title"/>
+            <Label fx:id="scopeLabel" styleClass="hint" wrapText="true"/>
+            <Label text="Choose a task from the menu on the left." styleClass="hint"/>
+        </VBox>
+    </center>
+</BorderPane>

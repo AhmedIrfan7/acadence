@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.LoginScreen" prefWidth="900" prefHeight="600">
+    <VBox styleClass="login-card" maxWidth="380" maxHeight="-Infinity">
+        <Label text="Acadence" styleClass="screen-title" style="-fx-font-size: 30px;"/>
+        <Label text="Coaching academy and test-prep management" styleClass="hint"/>
+        <Label text="Username"/>
+        <TextField fx:id="usernameField" promptText="e.g. fdo.isb"/>
+        <Label text="Password"/>
+        <PasswordField fx:id="passwordField" onAction="#onLogIn"/>
+        <Button fx:id="logInButton" text="Log in" styleClass="primary" maxWidth="Infinity" onAction="#onLogIn"/>
+        <Label fx:id="statusLabel" styleClass="error-text" wrapText="true"/>
+        <Button fx:id="retryButton" text="Retry connection" onAction="#onStartAcadence" visible="false" managed="false"/>
+    </VBox>
+</StackPane>
