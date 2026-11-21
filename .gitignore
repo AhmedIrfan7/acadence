@@ -7,3 +7,4 @@ src/main/resources/db.properties
 .idea/
 *.iml
 .vscode/
+tools/
