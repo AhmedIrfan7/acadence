@@ -12,30 +12,30 @@ public class OracleResultCardDAO extends BaseDAO implements ResultCardDAO {
 
     @Override
     public void save(ResultCardIssue issue) {
+        String check = "SELECT COUNT(*) FROM RESULT_CARD_ISSUE WHERE RESULT_ID = ? AND SUPERSEDED = 'Y'";
         String sql = "INSERT INTO RESULT_CARD_ISSUE (RESULT_ID, ISSUED_BY, ISSUED_AT, RANK_SCOPE, REVISED, SUPERSEDED) "
-                + "SELECT ?, ?, ?, ?, CASE WHEN EXISTS (SELECT 1 FROM RESULT_CARD_ISSUE WHERE RESULT_ID = ? AND SUPERSEDED = 'Y') "
-                + "THEN 'Y' ELSE 'N' END, 'N' FROM DUAL";
+                + "VALUES (?, ?, ?, ?, ?, 'N')";
         Connection connection = null;
         try {
             connection = getConnection();
             connection.setAutoCommit(false);
+            try (PreparedStatement statement = connection.prepareStatement(check)) {
+                statement.setInt(1, issue.getResult().getResultId());
+                try (ResultSet rs = statement.executeQuery()) {
+                    rs.next();
+                    issue.setRevised(rs.getInt(1) > 0);
+                }
+            }
             try (PreparedStatement statement = connection.prepareStatement(sql, new String[] {"ISSUE_ID"})) {
                 statement.setInt(1, issue.getResult().getResultId());
                 statement.setString(2, issue.getIssuedBy());
                 statement.setTimestamp(3, toTimestamp(issue.getIssuedAt()));
                 statement.setString(4, issue.getRankScope().name());
-                statement.setInt(5, issue.getResult().getResultId());
+                statement.setString(5, yesNo(issue.isRevised()));
                 statement.executeUpdate();
                 try (ResultSet keys = statement.getGeneratedKeys()) {
                     keys.next();
                     issue.setIssueId(keys.getInt(1));
-                }
-            }
-            try (PreparedStatement statement = connection.prepareStatement("SELECT REVISED FROM RESULT_CARD_ISSUE WHERE ISSUE_ID = ?")) {
-                statement.setInt(1, issue.getIssueId());
-                try (ResultSet rs = statement.executeQuery()) {
-                    rs.next();
-                    issue.setRevised("Y".equals(rs.getString(1)));
                 }
             }
             connection.commit();
