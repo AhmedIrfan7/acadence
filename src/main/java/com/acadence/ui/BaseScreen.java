@@ -8,8 +8,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Control;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextInputControl;
 import javafx.scene.control.Tooltip;
 
@@ -99,6 +103,20 @@ public abstract class BaseScreen {
         } catch (DateTimeParseException e) {
             throw new ValidationException(name, label + " must be a time like 16:00 (24-hour).");
         }
+    }
+
+    protected <T> TableColumn<T, String> addColumn(TableView<T> table, String title, double width, Function<T, Object> value) {
+        TableColumn<T, String> column = new TableColumn<>(title);
+        column.setPrefWidth(width);
+        column.setCellValueFactory(cell -> {
+            Object result = value.apply(cell.getValue());
+            if (result == null) {
+                return new SimpleStringProperty("");
+            }
+            return new SimpleStringProperty(String.valueOf(result));
+        });
+        table.getColumns().add(column);
+        return column;
     }
 
     private void clearInvalid() {

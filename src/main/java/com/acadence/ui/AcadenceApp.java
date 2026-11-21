@@ -1,6 +1,7 @@
 package com.acadence.ui;
 
 import java.io.IOException;
+import java.util.Locale;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -18,6 +19,7 @@ public class AcadenceApp extends Application {
     public void start(Stage stage) {
         current = this;
         this.stage = stage;
+        Locale.setDefault(Locale.UK);
         Thread.setDefaultUncaughtExceptionHandler((thread, error) -> Platform.runLater(() -> {
             error.printStackTrace();
             Alert alert = new Alert(Alert.AlertType.ERROR, "Something went wrong: " + error.getMessage());

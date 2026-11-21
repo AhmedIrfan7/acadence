@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.ManageBranchesScreen" spacing="12" style="-fx-padding: 18;">
+    <HBox spacing="10">
+        <Button text="Refresh list" onAction="#onManageBranches"/>
+        <Button text="Add branch" styleClass="primary" onAction="#onAddBranch"/>
+        <Button text="Edit selected" onAction="#onEditBranch"/>
+        <Button text="Close selected" styleClass="danger" onAction="#onCloseBranch"/>
+    </HBox>
+    <TableView fx:id="branchTable" prefHeight="200"/>
+    <HBox spacing="14">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label fx:id="formTitle" text="Branch details" styleClass="section-title"/>
+            <GridPane fx:id="branchForm" hgap="10" vgap="8" disable="true">
+                <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="nameField" prefWidth="260" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Branch code" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="codeField" promptText="2 to 5 capitals, e.g. LHR" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="City" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cityBox" prefWidth="260" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Address" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="addressField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Phone" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="phoneField" promptText="051-1234567" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Opening date" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="openingDatePicker" prefWidth="260" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                <HBox spacing="10" GridPane.rowIndex="6" GridPane.columnIndex="1">
+                    <Button text="Check details" onAction="#onEnterBranchDetails"/>
+                    <Button fx:id="confirmButton" text="Confirm" styleClass="primary" onAction="#onConfirmBranch" disable="true"/>
+                </HBox>
+            </GridPane>
+            <Label fx:id="resultLabel" wrapText="true"/>
+        </VBox>
+        <VBox styleClass="card" prefWidth="380">
+            <Label text="Academy settings (all branches)" styleClass="section-title"/>
+            <GridPane hgap="10" vgap="8">
+                <Label text="Fee due day (1-28)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="feeDueDayField" prefWidth="120" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Late fine (Rs)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="lateFineField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Partial payments" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <CheckBox fx:id="partialPaymentBox" text="Allowed" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Attendance edit window (hours)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="editHoursField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Absence alert (in a row)" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="absenceLimitField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Button text="Save settings" onAction="#onUpdateAcademySettings" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+    </HBox>
+</VBox>
