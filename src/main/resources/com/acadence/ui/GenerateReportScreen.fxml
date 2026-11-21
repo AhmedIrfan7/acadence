@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.acadence.ui.GenerateReportScreen" spacing="10" style="-fx-padding: 14;">
+    <VBox styleClass="card">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Report type" styleClass="section-title"/>
+            <ComboBox fx:id="typeBox" prefWidth="200"/>
+            <Button minWidth="-Infinity" text="Select type" styleClass="primary" onAction="#onSelectReportType"/>
+            <Label text="   Branch"/>
+            <ComboBox fx:id="branchBox" prefWidth="170"/>
+        </HBox>
+        <HBox fx:id="filterBox" spacing="8" alignment="CENTER_LEFT" disable="true">
+            <Label text="Batch"/>
+            <ComboBox fx:id="batchBox" prefWidth="170"/>
+            <Label text="From"/>
+            <DatePicker fx:id="fromPicker" prefWidth="130"/>
+            <Label text="To"/>
+            <DatePicker fx:id="toPicker" prefWidth="130"/>
+            <Label text="Test"/>
+            <ComboBox fx:id="testBox" prefWidth="220"/>
+            <Button minWidth="-Infinity" text="Run report" styleClass="primary" onAction="#onRunReport"/>
+        </HBox>
+        <HBox spacing="8">
+            <Button minWidth="-Infinity" text="This month" onAction="#onThisMonth"/>
+            <Button minWidth="-Infinity" text="Last month" onAction="#onLastMonth"/>
+        </HBox>
+    </VBox>
+    <VBox styleClass="card">
+        <Label fx:id="reportTitle" text="Report" styleClass="section-title"/>
+        <TableView fx:id="reportTable" prefHeight="300"/>
+        <Label fx:id="totalsLabel" styleClass="section-title" wrapText="true"/>
+        <ListView fx:id="highlightList" prefHeight="90"/>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <ComboBox fx:id="formatBox" prefWidth="90"/>
+            <Button minWidth="-Infinity" text="Export" onAction="#onExportReport"/>
+            <Label fx:id="exportLabel" wrapText="true" styleClass="ok-text"/>
+        </HBox>
+    </VBox>
+</VBox>
